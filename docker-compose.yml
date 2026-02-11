@@ -1,7 +1,18 @@
-version: '3.8'
 services:
   python-service:
     build: ./machine1-python
     ports:
       - "8000:8000"
-    # BUG: No healthcheck → will appear "up" while actually broken
+    restart: always
+    depends_on:
+      - postgres
+    environment:
+      - DATABASE_URL=postgresql://postgres:chaos@postgres:5432/nonsense
+
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: nonsense
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: chaos
+    # BUG: No volumes → data vanishes on restart (intentional nonsense!)
