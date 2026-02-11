@@ -1,0 +1,7 @@
+version: '3.8'
+services:
+  python-service:
+    build: ./machine1-python
+    ports:
+      - "8000:8000"
+    # BUG: No healthcheck → will appear "up" while actually broken
